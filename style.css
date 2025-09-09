@@ -1,0 +1,263 @@
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+.navbar h2 {
+  font-size: 1.5rem;
+  color: #00ffcc;
+  letter-spacing: 1px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.9rem;
+  color: #f5f5f5;
+}
+
+/* Password Display */
+.display-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(44, 44, 60, 0.6);
+  padding: 10px 15px;
+  border-radius: 1rem;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.display {
+  background: transparent;
+  border: none;
+  color: #fffd75;
+  font-size: 1.3rem;
+  width: 100%;
+  outline: none;
+  letter-spacing: 1px;
+}
+
+[data-copy] {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+[data-copyMsg] {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  font-size: 0.75rem;
+  color: #0f0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+[data-copyMsg].active {
+  opacity: 1;
+}
+
+/* Inputs & Options */
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.length-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.slider {
+  width: 100%;
+  accent-color: #00ffcc;
+  transition: 0.2s;
+}
+
+.slider:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #00ffcc;
+}
+
+/* Custom Checkboxes */
+input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #00ffcc;
+  border-radius: 6px;
+  margin-right: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #00ffcc, #0099ff);
+  box-shadow: 0 0 12px #00ffcc;
+  border-color: #0099ff;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✔";
+  position: absolute;
+  color: #000;
+  font-size: 14px;
+  left: 4px;
+  top: 0;
+}
+
+label {
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Strength Indicator */
+.strength-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+[data-indicator] {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ccc;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* Generate Button */
+.generateButton {
+  background: linear-gradient(135deg, #00ffcc, #0099ff);
+  color: #000;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.generateButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+/* Rules Section */
+.rules {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.rules h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #00ffcc;
+}
+
+.rules ul {
+  list-style: disc inside;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+/* History Section */
+.history {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.history h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #00ffcc;
+}
+
+.history ul {
+  list-style: none;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.history ul li {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  word-break: break-all;
+  border-left: 3px solid #00ffcc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle-btn {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  border: none;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px #ff4b2b;
+}
+
+/* Footer */
+footer {
+  margin-top: 30px;
+  font-size: 0.85rem;
+  color: #bbb;
+}

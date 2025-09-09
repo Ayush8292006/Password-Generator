@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔹 Navbar -->
+  <header class="navbar">
+    <h2>🔐 SecurePass Generator</h2>
+  </header>
+
+  <div class="container">
+
+    <h1>Password Generator</h1>
+
+    <div class="display-container">
+      <input readonly placeholder="Password" class="display" data-passwordDisplay> 
+      <button data-copy>
+        <span data-copyMsg></span>
+        <img src="copy.png" alt="copy" height="23" width="23">
+      </button>
+    </div>
+
+    <div class="input-container">
+
+      <div class="length-container">
+        <p>Password Length</p>
+        <p data-lengthNumber>0</p>
+      </div>
+
+      <input type="range" min="1" max="20" class="slider" step="1" data-lengthSlider>
+
+      <!-- checkboxes -->
+      <div>
+        <input type="checkbox" id="uppercase">
+        <label for="uppercase">Includes Uppercase Letters</label>
+      </div>
+      
+      <div>
+        <input type="checkbox" id="lowercase">
+        <label for="lowercase">Includes Lowercase Letters</label>
+      </div>
+      
+      <div>
+        <input type="checkbox" id="numbers">
+        <label for="numbers">Includes Numbers</label>
+      </div>
+      
+      <div>
+        <input type="checkbox" id="symbols">
+        <label for="symbols">Includes Symbols</label>
+      </div>
+
+      <!-- strength -->
+      <div class="strength-container">
+        <p>Strength</p>
+        <div data-indicator></div>
+      </div>
+
+      <!-- Generate Password -->
+      <button class="generateButton">Generate Password</button>
+    </div>
+
+    <!-- 🔹 Password Rules Section -->
+    <section class="rules">
+      <h2>Password Rules</h2>
+      <ul>
+        <li>At least 8 characters recommended</li>
+        <li>Use a mix of Uppercase, Lowercase, Numbers, Symbols</li>
+        <li>Avoid common words or personal info</li>
+      </ul>
+    </section>
+
+    <!-- 🔹 Password History -->
+    <section class="history">
+      <h2>Generated Passwords</h2>
+      <ul id="password-history">
+        <!-- JS se yaha add honge -->
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- 🔹 Footer -->
+  <footer>
+    <p>Made with ❤️ by Ayush</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
